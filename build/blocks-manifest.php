@@ -24,6 +24,27 @@ return array(
 			'bgColor' => array(
 				'type' => 'string',
 				'default' => '#ffffff'
+			),
+			'content' => array(
+				'type' => 'string',
+				'source' => 'html',
+				'selector' => '.heading-content'
+			),
+			'fontSize' => array(
+				'type' => 'number',
+				'default' => 16
+			),
+			'showBorder' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'headingTag' => array(
+				'type' => 'string',
+				'default' => 'h3'
+			),
+			'headingLevel' => array(
+				'type' => 'number',
+				'default' => 3
 			)
 		),
 		'textdomain' => 'gutenberg-blocks',

@@ -19,6 +19,27 @@
 		"bgColor": {
 			"type": "string",
 			"default": "#ffffff"
+		},
+		"content": {
+			"type": "string",
+			"source": "html",
+			"selector": ".heading-content"
+		},
+		"fontSize": {
+			"type": "number",
+			"default": 16
+		},
+		"showBorder": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingTag": {
+			"type": "string",
+			"default": "h3"
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 3
 		}
 	},
 	"textdomain": "gutenberg-blocks",

@@ -1,10 +1,18 @@
-import { useBlockProps } from '@wordpress/block-editor';
+import { RichText, useBlockProps } from '@wordpress/block-editor';
 
 export default function save({attributes}) {
-	const { text } = attributes;
+	const { content, fontSize, headingLevel = 3 } = attributes;
+	const Tagname = `h${headingLevel}`;
 	return (
 		<div {...useBlockProps.save()}>
-			<h2>{text}</h2>
+			<RichText.Content
+				tagName={Tagname}
+				className="heading-content"
+				value={content}
+				style={{
+					fontSize: fontSize ? `${fontSize}px` : undefined
+				}}
+			/>
 		</div>
 		
 	);

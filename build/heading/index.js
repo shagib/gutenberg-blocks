@@ -8,7 +8,7 @@
   \********************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"desi/heading","version":"0.1.0","title":"Heading","category":"common","description":"My First Block","example":{},"supports":{"html":false,"anchor":true},"attributes":{"text":{"type":"string","default":"Hello World"},"bgColor":{"type":"string","default":"#ffffff"}},"textdomain":"gutenberg-blocks","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"desi/heading","version":"0.1.0","title":"Heading","category":"common","description":"My First Block","example":{},"supports":{"html":false,"anchor":true},"attributes":{"text":{"type":"string","default":"Hello World"},"bgColor":{"type":"string","default":"#ffffff"},"content":{"type":"string","source":"html","selector":".heading-content"},"fontSize":{"type":"number","default":16},"showBorder":{"type":"boolean","default":false},"headingTag":{"type":"string","default":"h3"},"headingLevel":{"type":"number","default":3}},"textdomain":"gutenberg-blocks","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -47,30 +47,111 @@ function Edit({
   setAttributes
 }) {
   const {
-    text
+    text,
+    content,
+    fontSize,
+    showBorder,
+    headingLevel = 3
   } = attributes;
-  console.log(text);
+  const Tagname = `h${headingLevel}`;
+  const tabs = [{
+    name: 'basic',
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Basic', 'gutenberg-blocks')
+  }, {
+    name: 'style',
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Style', 'gutenberg-blocks')
+  }, {
+    name: 'settings',
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Settings', 'gutenberg-blocks')
+  }];
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Settings', 'gutenberg-blocks'),
-        initialOpen: true,
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
-          label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Text', 'gutenberg-blocks'),
-          value: text,
-          onChange: value => setAttributes({
-            text: value
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.BlockControls, {
+      group: "block",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToolbarDropdownMenu, {
+        icon: "heading",
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Heading Level', 'gutenberg-blocks'),
+        constrols: [1, 2, 3, 4, 5, 6].map(lvl => ({
+          title: `H${lvl}`,
+          isActive: headingLevel === lvl,
+          onclick: () => setAttributes({
+            headingLevel: lvl
           })
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
-        title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Body Background Color', 'gutenberg-blocks'),
-        initialOpen: false,
-        children: "sadfasdfasdfasd"
-      })]
+        }))
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TabPanel, {
+        className: "tab-panel",
+        activeClass: "is-active",
+        tabs: tabs,
+        children: tab => {
+          if (tab.name === 'basic') {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+              title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Set Title', 'gutenberg-blocks'),
+              initialOpen: true,
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TextControl, {
+                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Title', 'gutenberg-blocks'),
+                value: content || '',
+                onChange: value => setAttributes({
+                  content: value
+                }),
+                placeholder: "write something"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Heading Level', 'gutenberg-blocks'),
+                value: String(headingLevel),
+                onChange: value => setAttributes({
+                  headingLevel: parseInt(value, 10)
+                }),
+                options: [1, 2, 3, 4, 5, 6].map(lvl => ({
+                  label: `H${lvl}`,
+                  value: String(lvl)
+                }))
+              })]
+            });
+          }
+          if (tab.name === 'style') {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+              title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Typographgy', 'gutenberg-blocks'),
+              initialOpen: true,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.RangeControl, {
+                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Font Size (px)', 'gutenberg-blocks'),
+                min: 1,
+                max: 200,
+                value: fontSize,
+                onChange: value => setAttributes({
+                  fontSize: value
+                })
+              })
+            });
+          }
+          if (tab.name === 'settings') {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+              title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Responsive Control', 'gutenberg-blocks'),
+              initialOpen: false,
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
+                label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Show Border', 'gutenberg-blocks'),
+                checked: showBorder,
+                onChange: value => setAttributes({
+                  showBorder: value
+                })
+              })
+            });
+          }
+        }
+      })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
       ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)(),
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h2", {
-        children: text
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
+        tagName: Tagname,
+        className: ".heading-content",
+        value: content,
+        onChange: value => setAttributes({
+          content: value
+        }),
+        placeholder: "write something",
+        allowedFormats: ['core/bold', 'core/italic', 'core/underline', 'core/link', 'core/strikethrough', 'core/code'],
+        style: {
+          fontSize: fontSize ? `${fontSize}px` : undefined
+        }
       })
     })]
   });
@@ -163,12 +244,20 @@ function save({
   attributes
 }) {
   const {
-    text
+    content,
+    fontSize,
+    headingLevel = 3
   } = attributes;
+  const Tagname = `h${headingLevel}`;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
     ..._wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save(),
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
-      children: text
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.RichText.Content, {
+      tagName: Tagname,
+      className: "heading-content",
+      value: content,
+      style: {
+        fontSize: fontSize ? `${fontSize}px` : undefined
+      }
     })
   });
 }

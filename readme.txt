@@ -1,6 +1,6 @@
 === Gutenberg Blocks ===
-Contributors:      The WordPress Contributors
-Tags:              block
+Contributors:      Shahel Alam
+Tags:              blocks
 Tested up to:      6.7
 Stable tag:        0.1.0
 License:           GPL-2.0-or-later
